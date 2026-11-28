@@ -1,5 +1,9 @@
 /* SillyTavern-GreetingTools Styles */
 
+:root {
+    --chat-bg: rgba(23, 23, 23, 0.7);
+
+}
 /* Greyed out index number when custom title is set */
 .greeting-tools-index {
     font-weight: normal;
@@ -58,9 +62,10 @@
 /* Popup summaries start at five lines and can be activated to read the full text. */
 .greeting-tools-description {
     display: block;
-    font-size: 0.9em;
+    font-size: 11px;
     opacity: 0.7;
     font-style: italic;
+    text-align: justify;
     margin-top: 2px;
     margin-bottom: 4px;
     text-align: left;
@@ -254,20 +259,20 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 .greeting-selector {
-    background: var(--SmartThemeBlurTintColor);
+    background: var(--chat-bg);
     border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 8px;
-    padding: 8px 12px;
-    margin: 8px 8px 8px 0px;
+    border-radius: 5px;
+    padding: 10px 10px 10px 10px;
+    margin: 10px 8px 8px 0px;
 }
 
 .greeting-selector-header {
-    gap: 8px;
+    gap: 3px;
 }
 
 .greeting-selector-icon {
     color: var(--SmartThemeQuoteColor);
-    font-size: 1.1em;
+    font-size: 11px;
 }
 
 .greeting-selector-title-display {
@@ -275,6 +280,17 @@
     font-size: 1em;
 }
 
+.greeting-selector-generate-btn {
+    min-width: 0px;
+    min-height: 0px;
+    height: 20px;
+    width: 20px;
+    margin-bottom: 2px;
+}
+
+.greeting-selector-generate-btn i {
+    font-size: 10px !important;
+}
 .greeting-selector-dropdown-wrapper {
     display: none;
     min-width: 200px;
@@ -488,4 +504,29 @@
     background: color-mix(in srgb, var(--SmartThemeQuoteColor, #f0ad4e) 20%, transparent);
     border: 1px solid color-mix(in srgb, var(--SmartThemeQuoteColor, #f0ad4e) 50%, transparent);
     border-radius: 4px;
+}
+
+/* On narrow screens, always use content-based sizing for textareas. */
+@media (max-width: 600px) {
+  textarea#greeting_tools_generate_prompt,
+  textarea#greeting_tools_greeting_prompt,
+  textarea#greeting_tools_prompt_with_theme,
+  textarea#greeting_tools_prompt_without_theme {
+    field-sizing: content;
+    font-size: 12px;
+  }
+}
+
+.greetings-header {
+  font-family: 'Noto Sans' !important;
+  font-size: 13px !important;
+  letter-spacing: normal !important;
+}
+
+/* Resize the greeting tools greeting description in chats only. */
+.mes_block .greeting-selector-description.greeting-tools-description-expanded, 
+.mes_block .greeting-selector-description {
+    font-size: 10px;
+    text-align: justify;
+    font-family: 'Noto Sans' !important;
 }

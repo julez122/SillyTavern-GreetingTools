@@ -2,12 +2,14 @@
 
 :root {
     --chat-bg: rgba(23, 23, 23, 0.7);
+    --index-color: #7d3353;
 
 }
 /* Greyed out index number when custom title is set */
 .greeting-tools-index {
-    font-weight: normal;
-    color: #7d3353;
+    font-weight: 500;
+    color: var(--index-color);
+    font-size: smaller;
 }
 
 /* Block styling */
@@ -17,6 +19,9 @@
 
 /* Gap between greeting title and index */
 .greeting-tools-block .greeting_index {
+    font-size: smaller;
+    font-weight: 500;
+    color: var(--index-color);
     margin-left: 5px;
 }
 
@@ -65,7 +70,7 @@
     font-size: 11px;
     opacity: 0.7;
     font-style: italic;
-    text-align: justify;
+    text-align: justify !important;
     margin-top: 2px;
     margin-bottom: 4px;
     text-align: left;
@@ -98,13 +103,27 @@
 /* Info line styling */
 .greeting-tools-info-line {
     font-size: 0.9em;
-    opacity: 0.8;
+    text-align: center;
+    font-weight: bold;
+    opacity: 1;
     margin-bottom: 4px;
 }
 
 /* Toolbar styling */
 .greeting-tools-toolbar {
-    margin-bottom: 8px;
+    justify-content: center;
+    margin-bottom: 0px;
+    border-bottom: 2px solid color-mix(in srgb, var(--SmartThemeBodyColor) 60%, transparent);
+    padding-bottom: 10px;
+}
+
+.greeting-tools-block .greeting-tools-controls .menu_button i {
+    font-size: 11px !important;
+}
+
+.delete_alternate_greeting.greeting-tools-delete {
+    font-weight: normal;
+    letter-spacing: normal;
 }
 
 /* Disabled button state */
@@ -119,7 +138,7 @@
 }
 
 .greeting-tools-section-header {
-    margin: 8px 0 4px 0;
+    margin: 8px 0 0px 0;
     padding: 4px 8px;
     font-size: 0.9em;
     font-weight: 600;
@@ -129,12 +148,24 @@
 }
 
 .greeting-tools-section-header:first-child {
-    margin-top: 0;
+    margin-top: 15px;
 }
 
 .alternate_greeting textarea {
     max-height: 280px;
     margin-top: 20px;
+}
+
+@media screen and (max-width: 1000px) {
+    .alternate_greeting textarea {
+      max-height: none;
+      margin-top: 20px;
+      field-sizing: content;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      font-size: 12.5px;
+      text-align: justify;
+    }
 }
 
 /* Match SillyTavern's mobile breakpoint while keeping the desktop layout intact. */
@@ -160,8 +191,8 @@
     .greeting-tools-block .greeting-tools-summary {
         flex-direction: column;
         align-items: center;
-        gap: 8px;
-        margin: 12px 0 8px;
+        gap: 2px !important;
+        margin: 8px 0 8px;
         padding-bottom: 0;
         border-bottom: 0;
     }
@@ -189,15 +220,15 @@
     /* Keep titles bold and let their flex item shrink to wrap beside the caret. */
     .greeting-tools-block .greeting-tools-title-wrapper strong {
         min-width: 0;
-        font-weight: bold;
+        font-weight: 500;
     }
 
     /* Keep each index small and together next to its greeting title. */
     .greeting-tools-block .greeting_index {
-        font-size: 0.8em;
-        font-weight: normal;
+        font-size: smaller;
+        font-weight: 500;
         white-space: nowrap;
-        color: #7d3353;
+        color: var(--index-color);
     }
 
     /* Center all controls below the title and allow additional rows on narrow phones. */
@@ -206,7 +237,7 @@
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 5px;
+        gap: 4px;
         width: 100%;
         min-width: 0;
         margin-bottom: inherit;
@@ -223,6 +254,7 @@
         flex-shrink: 0;
         align-items: center;
         justify-content: center;
+        margin-right: 5px;
         cursor: pointer;
     }
 
@@ -239,6 +271,11 @@
         justify-content: center;
         box-sizing: border-box;
         margin: 0;
+    }
+
+    .greeting-tools-block .greeting-tools-controls .editor_maximize {
+        font-size: 13px;
+        margin-right: 5px;
     }
 
     /* The main greeting has no Delete action, so reserve no mobile space for it. */
@@ -529,4 +566,12 @@
     font-size: 10px;
     text-align: justify;
     font-family: 'Noto Sans' !important;
+}
+
+.menu_button_icon.open_alternate_greetings {
+    min-height: 25px !important;
+}
+.menu_button.open_alternate_greetings span {
+    font-weight: 500;
+    letter-spacing: normal;
 }

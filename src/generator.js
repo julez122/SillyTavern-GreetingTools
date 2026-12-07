@@ -49,7 +49,7 @@ export async function showGenerateGreetingPopup({ title: popupTitle } = {}) {
 
     const description = document.createElement('p');
     description.textContent = t`Scenario or prompt for the new greeting:`;
-    description.style.cssText = 'margin-bottom: unset;';
+    description.style.cssText = 'margin-bottom: 5px; font-size: 12px;';
     container.appendChild(description);
 
     const popup = new Popup(container, POPUP_TYPE.INPUT, '', {

@@ -1,14 +1,16 @@
 /* SillyTavern-GreetingTools Styles */
 
 :root {
-    --chat-bg: rgba(23, 23, 23, 0.7);
-    --index-color: #7d3353;
+    --greetingtools-chat-bg: rgba(23, 23, 23, 0.7);
+    --greetingtools-border-color: rgba(176, 0, 85, 0.39);
+    --greetingtools-icon-color: rgba(176, 0, 85, 0.31);
+    --greetingtools-index-color: #7d3353;
 
 }
 /* Greyed out index number when custom title is set */
 .greeting-tools-index {
     font-weight: 500;
-    color: var(--index-color);
+    color: var(--greetingtools-index-color, #7d3353);
     font-size: smaller;
 }
 
@@ -21,7 +23,7 @@
 .greeting-tools-block .greeting_index {
     font-size: smaller;
     font-weight: 500;
-    color: var(--index-color);
+    color: var(--greetingtools-index-color, #7d3353);
     margin-left: 5px;
 }
 
@@ -77,9 +79,9 @@
     white-space: pre-wrap;
     overflow: hidden;
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
-    line-clamp: 5;
+    line-clamp: 4;
     overflow-wrap: anywhere;
     cursor: pointer;
 }
@@ -228,7 +230,7 @@
         font-size: smaller;
         font-weight: 500;
         white-space: nowrap;
-        color: var(--index-color);
+        color: var(--greetingtools-index-color, #7d3353);
     }
 
     /* Center all controls below the title and allow additional rows on narrow phones. */
@@ -237,7 +239,7 @@
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        gap: 4px;
+        gap: 5px;
         width: 100%;
         min-width: 0;
         margin-bottom: inherit;
@@ -275,7 +277,7 @@
 
     .greeting-tools-block .greeting-tools-controls .editor_maximize {
         font-size: 13px;
-        margin-right: 5px;
+        margin-right: 3px;
     }
 
     /* The main greeting has no Delete action, so reserve no mobile space for it. */
@@ -296,25 +298,36 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 .greeting-selector {
-    background: var(--chat-bg);
-    border: 1px solid var(--SmartThemeBorderColor);
-    border-radius: 5px;
-    padding: 10px 10px 10px 10px;
+    background: var(--greetingtools-chat-bg, rgba(23, 23, 23, 0.7));
+    border: 1.5px dashed var(--SmartThemeShadowColor);
+    border-radius: 10px;
+    padding: 10px;
     margin: 10px 8px 8px 0px;
 }
 
 .greeting-selector-header {
     gap: 3px;
+    justify-content: center;
+    border: 1px dashed var(--greetingtools-border-color, rgba(176, 0, 85, 0.39));
+    padding: 5px 6px;
+    border-radius: 10px;
+    backdrop-filter: brightness(0.95) opacity(0.8);
+    background-color: var(--SmartThemeChatTintColor);
+}
+
+.greeting-selector-info.flex-container.alignItemsCenter {
+    justify-content: center;
+    text-align: center;
 }
 
 .greeting-selector-icon {
-    color: var(--SmartThemeQuoteColor);
+    color: var(--greetingtools-icon-color, rgba(176, 0, 85, 0.31));
     font-size: 11px;
 }
 
 .greeting-selector-title-display {
     font-weight: bold;
-    font-size: 1em;
+    font-size: 0.95em;
 }
 
 .greeting-selector-generate-btn {
@@ -323,6 +336,8 @@
     height: 20px;
     width: 20px;
     margin-bottom: 2px;
+    color: var(--greetingtools-icon-color, rgba(176, 0, 85, 0.31));
+    border-color: var(--greetingtools-icon-color, rgba(176, 0, 85, 0.31));
 }
 
 .greeting-selector-generate-btn i {
@@ -574,4 +589,11 @@
 .menu_button.open_alternate_greetings span {
     font-weight: 500;
     letter-spacing: normal;
+}
+
+@media (max-width: 1000px) {
+    #first_message_div > .open_alternate_greetings {
+        margin-left: auto !important;
+        margin-right: 0 !important;
+    }
 }
